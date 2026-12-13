@@ -1,4 +1,4 @@
-import { AIAssistantDrawer } from "./Compoents/AIAssistant/AIAssistantDrawer";
+import { AIAssistantDrawer } from "./Components/AIAssistant/AIAssistantDrawer";
 import { UserForm } from "./Form/Form";
 
 function App() {

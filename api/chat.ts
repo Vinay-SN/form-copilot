@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { GoogleGenAI } from "@google/genai";
-import { FORM_FAQ_DOCUMENT } from "../src/Compoents/AIAssistant/faqKnowledge.js";
+import { FORM_FAQ_DOCUMENT } from "../src/Components/AIAssistant/faqKnowledge.js";
 
 const MAX_QUESTION_LENGTH = 500;
 
