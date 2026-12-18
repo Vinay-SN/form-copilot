@@ -78,7 +78,6 @@ export const AIAssistantDrawer: React.FC = () => {
         </button>
       ) : (
         <div className={styles.chatWindow}>
-          {/* Header */}
           <div className={styles.chatHeader}>
             <span>Form Assistant</span>
             <button
@@ -89,7 +88,6 @@ export const AIAssistantDrawer: React.FC = () => {
             </button>
           </div>
 
-          {/* Messages */}
           <div className={styles.messageList}>
             {chatHistory.map((msg, idx) => (
               <div
@@ -104,7 +102,6 @@ export const AIAssistantDrawer: React.FC = () => {
             )}
           </div>
 
-          {/* Input Box */}
           <div className={styles.inputContainer}>
             <input
               type="text"

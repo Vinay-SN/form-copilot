@@ -50,7 +50,6 @@ export const UserForm: React.FC = () => {
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        {/* First & Last Name Row */}
         <div className={styles.row}>
           <div className={styles.fieldGroup}>
             <label className={styles.label} htmlFor="firstName">
@@ -89,7 +88,6 @@ export const UserForm: React.FC = () => {
           </div>
         </div>
 
-        {/* Account Number Field */}
         <div className={styles.fieldGroup}>
           <label className={styles.label} htmlFor="accountNumber">
             Account Number
@@ -108,7 +106,6 @@ export const UserForm: React.FC = () => {
           )}
         </div>
 
-        {/* SS Number Field */}
         <div className={styles.fieldGroup}>
           <label className={styles.label} htmlFor="ssNumber">
             SS Number

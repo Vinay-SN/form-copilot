@@ -1,9 +1,28 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { GoogleGenAI } from "@google/genai";
 import { FORM_FAQ_DOCUMENT } from "../src/Components/AIAssistant/faqKnowledge.js";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 
 const MAX_QUESTION_LENGTH = 500;
 
+const ratelimit = new Ratelimit({
+    redis: new Redis({
+        url: process.env.KV_REST_API_URL ?? "",
+        token: process.env.KV_REST_API_TOKEN ?? "",
+    }),
+    limiter: Ratelimit.slidingWindow(10, "60 s"),
+    prefix: "form-copilot",
+});
+async function rateLimitValidation(req: VercelRequest) {
+    const header = req.headers["x-forwarded-for"];
+    const raw = Array.isArray(header) ? header[0] : header;
+    const ip = raw?.split(',')[0].trim();
+    const clientIp = ip || "unknown";
+    const { success, reset } = await ratelimit.limit(clientIp);
+    const retryAfterSeconds = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
+    return { allowed: success, retryAfterSeconds };
+}
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const validateQuestion = (question: unknown): string | null => {
     if (typeof question !== 'string') {
@@ -26,6 +45,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
     if (req.method !== 'POST') {
         return res.status(405).send("method not allowed");
+    }
+    const { allowed, retryAfterSeconds } = await rateLimitValidation(req);
+    if (!allowed) {
+        res.setHeader("Retry-After", retryAfterSeconds.toString());
+        return res.status(429).send(`Kindly try after ${retryAfterSeconds} seconds`);
     }
     const error = validateQuestion(question);
     if (error) {
