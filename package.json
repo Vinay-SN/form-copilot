@@ -12,6 +12,8 @@
   "dependencies": {
     "@google/genai": "^2.31.0",
     "@hookform/resolvers": "^3.10.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.90.0",
