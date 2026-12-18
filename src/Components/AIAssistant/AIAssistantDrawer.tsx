@@ -35,8 +35,23 @@ export const AIAssistantDrawer: React.FC = () => {
         },
         body: JSON.stringify({ question: userText })
       });
-      if (!response.ok || !response.body) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
+      if (!response.ok) {
+        const isClientError = response.status >= 400 && response.status < 500;
+        const message = isClientError
+          ? await response.text()
+          : "Sorry, something went wrong. Please try again later.";
+        setChatHistory((prev) => {
+          const updated = [...prev];
+          updated[updated.length - 1] = {
+            sender: "agent",
+            text: message,
+          };
+          return updated;
+        });
+        return;
+      }
+      if (!response.body) {
+        throw new Error("No response body");
       }
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
