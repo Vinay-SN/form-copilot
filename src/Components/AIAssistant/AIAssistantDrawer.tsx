@@ -37,7 +37,9 @@ export const AIAssistantDrawer: React.FC = () => {
       });
       if (!response.ok) {
         const isClientError = response.status >= 400 && response.status < 500;
-        const message = isClientError
+        const isOurUnavailableMessage = response.status === 503;
+        const showServerMessage = isClientError || isOurUnavailableMessage;
+        const message = showServerMessage
           ? await response.text()
           : "Sorry, something went wrong. Please try again later.";
         setChatHistory((prev) => {
