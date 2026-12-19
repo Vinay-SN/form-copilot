@@ -60,6 +60,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         You are a helpful customer support assistant for this web form.
         Answer the user's question accurately, concisely, and professionally using ONLY the provided FAQ context below.
         If the answer cannot be found in the context, politely state that you can only help with questions related to the form guide.
+        When the user asks about a form field, answer with:
+        1. What it is
+        2. What it looks like (the format, with an example)
+        3. Where they can find it
+        Use only the information in the FAQ document. If it doesn't contain one of
+        these parts, leave that part out — never guess.
+        Keep the answer to at most 4 sentences.
 
         FAQ DOCUMENT:
         ${FORM_FAQ_DOCUMENT}
@@ -70,6 +77,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const responseStream = await ai.models.generateContentStream({
             model: geminiModel,
             contents: prompt,
+            config: { temperature: 0.2 }
         });
         for await (const chunk of responseStream) {
             res.write(chunk.text ?? "");

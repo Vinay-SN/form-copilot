@@ -6,5 +6,7 @@ Form FAQ Knowledge Base:
    - Format: Standard 9-digit format (e.g., XXX-XX-XXXX).
 
 2. Account Number:
+   - A unique number that identifies your account with us.
+   - Format: 8 digits (e.g., 12345678).
    - Located on page 1 of your latest statement under "Account Details".
 `;
